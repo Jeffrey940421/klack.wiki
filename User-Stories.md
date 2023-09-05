@@ -109,4 +109,9 @@
 
 
 # Bonus Features
-
+* Edit Message
+* Delete Message
+* Send reply to a message
+* Add reaction to a message
+* Upload image/video/other files with message
+* mention a channel member in the message
