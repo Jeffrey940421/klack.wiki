@@ -18,3 +18,5 @@
 
 # Channel Detail Modal
 ![image](https://github.com/Jeffrey940421/klack/assets/104752925/7ac0aaea-bba2-48af-8749-2b8c52c00e89)
+![image](https://github.com/Jeffrey940421/klack/assets/104752925/05622d9f-7900-4921-91b3-383e33850498)
+
