@@ -29,7 +29,7 @@
     * When I am on the login pages:
         * I would like to click on the demo user button to log in and get access as a normal user.
 
-## Update Profile
+### Update Profile
 * As a logged in user who has joined a workplace, I would like to be able to update my nickname and profile image in the workplace
     * When I click the edit button in the profile dropdown menu:
         * I would like to edit my nickname and profile image for the current workplace on the profile edit modal that pops up
