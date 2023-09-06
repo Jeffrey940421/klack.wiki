@@ -66,7 +66,7 @@
     * When I click the edit button on the workplace dropdown menu:
         * I would like to edit the workplace name and icon on the workplace edit modal that pops up
 
-## Delete Workplace
+### Delete Workplace
 * As the admin of workplace, I would like to be able to delete the workplace
     * When I click the edit button on the workplace dropdown menu:
         * I would like to delete the workplace on the workplace edit modal that pops up
@@ -90,12 +90,12 @@
     * When I enter the nickname in the members tab of the channel detail modal:
         * I would like to see all the matching users that are not in the channel and add them to the channel
 
-## Update Channel
+### Update Channel
 * As the admin of workplace, I would like to update the channel name and description
     * When I open the channel detail modal:
         * I would like to see the options to edit the channel name and description
 
-## Delete Channel
+### Delete Channel
 * As the admin of workplace, I would like to delete the channel
     * When I open the channel detail modal:
         * I would like to see the options to delete the channel
