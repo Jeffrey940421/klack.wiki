@@ -1,4 +1,11 @@
-# Login 
-![image](https://github.com/Jeffrey940421/klack/assets/104752925/80fafcb5-17b8-46f1-9c79-da4d160a47fb)
+# Login (/login)
+![image](https://github.com/Jeffrey940421/klack/assets/104752925/043cf264-0343-4265-82a5-f292a35f8366)
 
-# Sign Up
+# Sign Up (/signup)
+![image](https://github.com/Jeffrey940421/klack/assets/104752925/b9efe466-646e-4c43-b7f5-5fe0fffef642)
+
+# Logged In Page with No Workspace Created (/landing)
+![image](https://github.com/Jeffrey940421/klack/assets/104752925/2dbb3986-8c74-42f5-b112-dc19e466cd72)
+
+
+
