@@ -1,1 +1,1 @@
-![Untitled (7)](https://github.com/Jeffrey940421/klack/assets/104752925/f219d9dc-0e96-482d-9280-4c9e23e129cd)
+![Untitled (8)](https://github.com/Jeffrey940421/klack/assets/104752925/9149a3dd-a22e-4352-9412-cb5506a212ae)
