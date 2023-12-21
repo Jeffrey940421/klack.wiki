@@ -33,11 +33,9 @@ Returns the information about the current user that is logged in.
 
     ```json
     {
-      "user": {
         "id": 1,
         "email": "john.smith@gmail.com",
         "activeWorkspaceId": 1,
-      }
     }
     ```
 ### Log In a User
@@ -68,11 +66,9 @@ information.
 
     ```json
     {
-      "user": {
-        "id": 1,
-        "email": "john.smith@gmail.com",
-        "activeWorkspaceId": 1,
-      }
+        "activeWorkspaceId": 7,
+        "email": "kathleen.shaw@klack.com",
+        "id": 1
     }
     ```
 
@@ -89,6 +85,46 @@ information.
             "email : Email provided not found.",
             "password : Field must be between 6 and 16 characters long.",
             "password : Password was incorrect."
+        ]
+    }
+    ```
+### Log In as Demo User
+
+Logs in as demo user without providing credentials and returns the demo user's
+information.
+
+* Require Authentication: false
+* Request
+  * Method: POST
+  * URL: /api/auth/demo_login/:demo_user_id
+  * Headers:
+    * Content-Type: application/json
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "activeWorkspaceId": 7,
+        "email": "kathleen.shaw@klack.com",
+        "id": 1
+    }
+    ```
+
+* Error Response: Invalid Demo User ID  
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Demo user is not found"
         ]
     }
     ```
@@ -136,10 +172,8 @@ user's information.
 
     ```json
     {
-        "errors": [
-            "email : Email address is already in use."
-            "email : Invalid email address.",
-            "password : Field must be between 6 and 16 characters long."
-        ] 
+        "activeWorkspaceId": 7,
+        "email": "kathleen.shaw@klack.com",
+        "id": 1
     }
     ```
