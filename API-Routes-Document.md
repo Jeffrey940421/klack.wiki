@@ -26,7 +26,7 @@ Returns the information about the current user that is logged in.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/auth
+  * URL: `/api/auth`
   * Body: none
 
 * Successful Response when there is a logged in user
@@ -51,7 +51,7 @@ information.
 * Require Authentication: false
 * Request
   * Method: POST
-  * URL: /api/auth/login
+  * URL: `/api/auth/login`
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -102,7 +102,7 @@ information.
 * Require Authentication: false
 * Request
   * Method: POST
-  * URL: /api/auth/demo_login/:demo_user_id
+  * URL: `/api/auth/demo_login/:demo_user_id`
   * Body: none
 
 * Successful Response
@@ -141,7 +141,7 @@ user's information.
 * Require Authentication: false
 * Request
   * Method: POST
-  * URL: /api/auth/signup
+  * URL: `/api/auth/signup`
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -190,7 +190,7 @@ Logs out the current user
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/auth/logout
+  * URL: `/api/auth/logout`
   * Body: none
 
 * Successful Response
@@ -214,7 +214,7 @@ Returns the information about a specific workspace
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/workspaces/:workspace_id
+  * URL: `/api/workspaces/:workspace_id`
   * Body: none
 
 * Successful Response
@@ -235,7 +235,7 @@ Returns the information about a specific workspace
     }
     ```
 
-* Error Response: Invalid WorkspaceId
+* Error Response: Workspace Not Found
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -332,9 +332,9 @@ Create a new workspace and return workspace's information.
             "workspaceId": 2,
             "userId": 1,
             "nickname": "Engineer",
+            "email": "john.smith@gmail.com",
             "profileImageUrl": "https://klack.com/profile.jpg",
-            "role": "admin",
-            "activeChannelId": 2
+            "role": "admin"
         },
         "channel": {
             "id": 2,
@@ -391,10 +391,391 @@ Create a new workspace and return workspace's information.
     ```json
     {
         "errors": [
-            "name: Field must be between 1 and 80 characters long.",
+            "name: Field cannot be longer than 80 characters.",
             "icon_url: Field cannot be longer than 255 characters.",
-            "nickname: Field must be between 1 and 80 characters long.",
+            "nickname: Field cannot be longer than 80 characters.",
             "profile_image_url: Field cannot be longer than 255 characters."
+        ]
+    }
+    ```
+
+## Edit Workspace
+
+Edit a workspace and return the workspace's information.
+
+* Require Authentication: true
+* Require Proper Authorization: User must be the admin of the workspace and set the workspace as the active workspace
+* Request
+  * Method: PUT
+  * URL: `/api/workspaces/:workspace_id`
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "Edited Workspace",
+      "icon_url": "https://klack.com/edited_icon.jpg"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 1,
+        "name": "Edited Workspace",
+        "ownerId": 1,
+        "activeChannelId": 1,
+        "iconUrl": "https://klack.com/edited_icon.jpg",
+        "createdAt": "Mon, 18 Dec 2023 02:00:34 GMT",
+        "joinedAt": "Mon, 18 Dec 2023 02:00:34 GMT",
+    }
+    ```
+
+* Error Response: Body Validation Error
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "name: Field cannot be longer than 80 characters.",
+            "icon_url: Field cannot be longer than 255 characters."
+        ]
+    }
+    ```
+
+* Error Response: Body Validation Error
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "name: Field cannot be longer than 80 characters.",
+            "icon_url: Field cannot be longer than 255 characters."
+        ]
+    }
+    ```
+
+* Error Response: User Not in Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the workspace"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Edit Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to edit workspace"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the workspace as an active workspace before editing workspace"
+        ]
+    }
+    ```
+
+## Edit User Profile
+
+Edit the user profile in the workspace and return the user's profile.
+
+* Require Authentication: true
+* Require Proper Authorization: User must be in the workspace and set the workspace as the active workspace
+* Request
+  * Method: PUT
+  * URL: `/api/workspaces/:workspace_id/users/:user_id`
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "nickname": "Manager",
+      "profile_image_url": "https://klack.com/edited_profile.jpg"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "workspaceId": 1,
+        "userId": 1,
+        "nickname": "Manager",
+        "email": "john.smith@gmail.com",
+        "profileImageUrl": "https://klack.com/edited_profile.jpg",
+        "role": "admin"
+    }
+    ```
+
+* Error Response: Body Validation Error
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "nickname: Field cannot be longer than 80 characters.",
+            "profile_image_url: Field cannot be longer than 255 characters."
+        ]
+    }
+    ```
+
+* Error Response: User Not in workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the workspace"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Edit Profile
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is only authorized to edit their own profiles"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the workspace as an active workspace before editing profile"
+        ]
+    }
+    ```
+
+## Join Workspace
+
+Join the workspace and the general channel in the workspace.
+
+* Require Authentication: true
+* Require Proper Authorization: User must have a pending invitation for the workspace and not currently in the workspace
+* Request
+  * Method: PUT
+  * URL: `/api/workspaces/:workspace_id/join?size=`
+  * Query Parameters:
+    * size: integer, minimum: 1, default: 50
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "nickname": "Accountant",
+      "profile_image_url": "https://klack.com/profile.jpg"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "workspace": {
+            "id": 1,
+            "name": "Sample Workspace",
+            "ownerId": 1,
+            "activeChannelId": 1,
+            "iconUrl": "https://klack.com/icon.jpg",
+            "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "joinedAt": "Wed, 21 Dec 2023 02:00:34 GMT"
+        },
+        "workspaceUsers": [
+            {
+                "workspaceId": 1,
+                "userId": 1,
+                "nickname": "Manager",
+                "email": "john.smith@gmail.com"
+                "profileImageUrl": "https://klack.com/profile.jpg",
+                "role": "admin"
+            }, 
+            {
+                "workspaceId": 1,
+                "userId": 2,
+                "nickname": "Accountant",
+                "email": "daniel.smith@gmail.com"
+                "profileImageUrl": "https://klack.com/profile.jpg",
+                "role": "guest"
+            }
+        ],
+        "channel": {
+            "id": 1,
+            "name": "general",
+            "description": "This is the one channel that will always include everyone. It's a great spot for announcements and team-wide conversations.",
+            "creatorId": 1,
+            "creatorEmail": "john.smith@gmail.com", 
+            "workspaceId": 1,
+            "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "joinedAt": "Wed, 21 Dec 2023 02:00:34 GMT",
+            "lastViewedAt": "Wed, 21 Dec 2023 02:00:34 GMT",
+            "messageNum": 2,
+            "users": [
+                1,
+                2
+            ]
+        },
+        "messages": [
+            {
+                "id": 3,
+                "senderId": 2,
+                "senderEmail": "daniel.smith@gmail.com", 
+                "channelId": 1,
+                "workspaceId": 1,
+                "content": "Joined",
+                "systemMessage": true,
+                "createdAt": "Wed, 21 Dec 2023 02:00:34 GMT",
+                "updatedAt": "Wed, 21 Dec 2023 02:00:34 GMT",
+                "attachments": [],
+                "replies": {}
+            },
+            {
+                "id": 1,
+                "senderId": 1,
+                "senderEmail": "john.smith@gmail.com", 
+                "channelId": 1,
+                "workspaceId": 1,
+                "content": "Joined",
+                "systemMessage": true,
+                "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+                "updatedAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+                "attachments": [],
+                "replies": {}
+            }
+        ],
+        "messageSize": 50,
+        "prevActiveChannel": {
+            "id": 2,
+            "name": "general",
+            "description": "This is the one channel that will always include everyone. It's a great spot for announcements and team-wide conversations.",
+            "creatorId": 1,
+            "creatorEmail": "daniel.smith@gmail.com", 
+            "workspaceId": 2,
+            "createdAt": "Tue, 20 Dec 2023 05:00:34 GMT",
+            "joinedAt": "Tue, 20 Dec 2023 05:00:34 GMT",
+            "lastViewedAt": "Tue, 20 Dec 2023 05:00:34 GMT",
+            "messageNum": 1,
+            "users": [
+                2
+            ]
+        }
+    }
+    ```
+
+* Error Response: Body Validation Error
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "nickname: Field cannot be longer than 80 characters.",
+            "profile_image_url: Field cannot be longer than 255 characters."
+        ]
+    }
+    ```
+
+* Error Response: Workspace Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Workspace is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Already in Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is already in the workspace"
+        ]
+    }
+    ```
+
+* Error Response: No Pending Invitation
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to join the workspace without a pending invitation"
         ]
     }
     ```
