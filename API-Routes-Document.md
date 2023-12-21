@@ -381,3 +381,20 @@ Create a new workspace and return workspace's information.
         }
     }
     ```
+
+* Error Response: Body Validation Error
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "name: Field must be between 1 and 80 characters long.",
+            "icon_url: Field cannot be longer than 255 characters.",
+            "nickname: Field must be between 1 and 80 characters long.",
+            "profile_image_url: Field cannot be longer than 255 characters."
+        ]
+    }
+    ```
