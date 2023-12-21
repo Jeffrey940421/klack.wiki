@@ -97,8 +97,6 @@ information.
 * Request
   * Method: POST
   * URL: /api/auth/demo_login/:demo_user_id
-  * Headers:
-    * Content-Type: application/json
   * Body: none
 
 * Successful Response
@@ -175,5 +173,26 @@ user's information.
         "activeWorkspaceId": 7,
         "email": "kathleen.shaw@klack.com",
         "id": 1
+    }
+    ```
+### Log Out a User
+
+Logs out the current user
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/auth/logout
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "message": "User logged out"
     }
     ```
