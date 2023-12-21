@@ -292,7 +292,7 @@ Return the information about all the workspaces that the current user has joined
 
 ### Create a New Workspace
 
-Create a new workspace and return workspace's information.
+Create a new workspace and a general channel in the workspace, join both the workspace and channel, and return workspace's and channel's information.
 
 * Require Authentication: true
 * Request
@@ -605,7 +605,7 @@ Edit the user profile in the workspace and return the user's profile.
 
 ### Join Workspace
 
-Join the workspace and the general channel in the workspace.
+Join the workspace and the general channel in the workspace, and return workspace's and channel's information
 
 * Require Authentication: true
 * Require Proper Authorization: User must have a pending invitation for the workspace and not currently in the workspace
@@ -1205,6 +1205,72 @@ Edit the active workspace of a specific user and return user's information
     {
         "errors": [
             "User must join the workspace before setting it as active workspace"
+        ]
+    }
+    ```
+
+## CHANNEL
+
+### Create a New Channel
+
+Create a new channel, join the channel, and return channel's information
+
+* Require Authentication: true
+* Require Proper Authorization: User must be in the workspace and set the workspace as active workspace. Channels in the workspace mustn't have the same names
+* Request
+  * Method: PUT
+  * URL: `/api/users/:user_id/active_workspace`
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+
+    ```json
+    {
+      "active_workspace_id": 2,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "user": {
+            "id": 1,
+            "email": "john.smith@gmail.com",
+            "activeWorkspaceId": 1
+        },
+        "prevActiveChannel": {
+            "id": 2,
+            "name": "general",
+            "description": "This is the channel for product team",
+            "creatorId": 1,
+            "creatorEmail": "john.smith@gmail.com", 
+            "workspaceId": 2,
+            "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 07:00:34 GMT",
+            "messageNum": 1,
+            "users": [
+                1
+            ]
+        }
+    }
+    ```
+
+* Error Response: User Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not found"
         ]
     }
     ```
