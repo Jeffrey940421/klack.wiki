@@ -833,7 +833,7 @@ Leave the workspace and all the channels that the current user has joined in the
     }
     ```
 
-* Error Response: User Not Authorized to Leave
+* Error Response: User Not Authorized to Leave Workspace
   * Status Code: 403
   * Headers:
     * Content-Type: application/json
@@ -857,6 +857,73 @@ Leave the workspace and all the channels that the current user has joined in the
     {
         "errors": [
             "User must set the workspace as active workspace before leaving workspace"
+        ]
+    }
+    ```
+
+## Delete Workspace
+
+Delete the workspace 
+
+* Require Authentication: true
+* Require Proper Authorization: User must be the admin of the workspace and set the workspace as the active workspace
+* Request
+  * Method: DELETE
+  * URL: `/api/workspaces/:workspace_id`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 1,
+        "email": "john.smith@gmail.com",
+        "activeWorkspaceId": 1,
+    }
+    ```
+
+* Error Response: User Not in Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the workspace"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Delete Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to delete the workspace"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the workspace as active workspace before deleting workspace"
         ]
     }
     ```
