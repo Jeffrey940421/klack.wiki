@@ -205,9 +205,9 @@ Logs out the current user
     }
     ```
 
-# WORKSPACE
+## WORKSPACE
 
-## Get workspace Detail
+### Get workspace Detail
 
 Returns the information about a specific workspace 
 
@@ -249,7 +249,7 @@ Returns the information about a specific workspace
     }
     ```
 
-## Get Current User's Workspaces
+### Get Current User's Workspaces
 
 Return the information about all the workspaces that the current user has joined
 
@@ -290,7 +290,7 @@ Return the information about all the workspaces that the current user has joined
     }
     ```
 
-## Create a New Workspace
+### Create a New Workspace
 
 Create a new workspace and return workspace's information.
 
@@ -399,7 +399,7 @@ Create a new workspace and return workspace's information.
     }
     ```
 
-## Edit Workspace
+### Edit Workspace
 
 Edit a workspace and return the workspace's information.
 
@@ -509,7 +509,7 @@ Edit a workspace and return the workspace's information.
     }
     ```
 
-## Edit User Profile
+### Edit User Profile
 
 Edit the user profile in the workspace and return the user's profile.
 
@@ -603,7 +603,7 @@ Edit the user profile in the workspace and return the user's profile.
     }
     ```
 
-## Join Workspace
+### Join Workspace
 
 Join the workspace and the general channel in the workspace.
 
@@ -780,7 +780,7 @@ Join the workspace and the general channel in the workspace.
     }
     ```
 
-## Leave Workspace
+### Leave Workspace
 
 Leave the workspace and all the channels that the current user has joined in the workspace.
 
@@ -861,7 +861,7 @@ Leave the workspace and all the channels that the current user has joined in the
     }
     ```
 
-## Delete Workspace
+### Delete Workspace
 
 Delete the workspace 
 
@@ -928,7 +928,7 @@ Delete the workspace
     }
     ```
 
-## Edit Workspace Active Channel
+### Edit Workspace Active Channel
 
 Edit the active channel of the workspace and return workspace's information
 
