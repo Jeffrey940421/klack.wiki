@@ -779,3 +779,84 @@ Join the workspace and the general channel in the workspace.
         ]
     }
     ```
+
+## Leave Workspace
+
+Leave the workspace and all the channels that the current user has joined in the workspace.
+
+* Require Authentication: true
+* Require Proper Authorization: User must be in the workspace, not the owner of the workspace, and set the workspace as active workspace
+* Request
+  * Method: PUT
+  * URL: `/api/workspaces/:workspace_id/leave`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 1,
+        "email": "john.smith@gmail.com",
+        "activeWorkspaceId": 1,
+    }
+    ```
+
+* Error Response: Workspace Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Workspace is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not in Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the workspace"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Leave
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to leave the workspace as the workspace owner"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the workspace as active workspace before leaving workspace"
+        ]
+    }
+    ```
