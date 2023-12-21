@@ -39,7 +39,7 @@ Returns the information about the current user that is logged in.
     {
         "id": 1,
         "email": "john.smith@gmail.com",
-        "activeWorkspaceId": 1,
+        "activeWorkspaceId": 1
     }
     ```
 
@@ -71,9 +71,9 @@ information.
 
     ```json
     {
-        "activeWorkspaceId": 7,
+        "id": 1,
         "email": "john.smith@gmail.com",
-        "id": 1
+        "activeWorkspaceId": 1
     }
     ```
 
@@ -113,9 +113,9 @@ information.
 
     ```json
     {
-        "activeWorkspaceId": 7,
+        "id": 1,
         "email": "john.smith@gmail.com",
-        "id": 1
+        "activeWorkspaceId": 1
     }
     ```
 
@@ -177,9 +177,9 @@ user's information.
 
     ```json
     {
-        "activeWorkspaceId": 7,
+        "id": 1,
         "email": "john.smith@gmail.com",
-        "id": 1
+        "activeWorkspaceId": 1
     }
     ```
 
@@ -930,7 +930,7 @@ Delete the workspace
 
 ## Edit Workspace Active Channel
 
-Edit the active channel of the workspace
+Edit the active channel of the workspace and return workspace's information
 
 * Require Authentication: true
 * Require Proper Authorization: User must be the in the workspace and channel, and set the workspace as the active workspace
@@ -973,7 +973,7 @@ Edit the active channel of the workspace
             "workspaceId": 1,
             "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
             "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
-            "lastViewedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 07:00:34 GMT",
             "messageNum": 1,
             "users": [
                 1
@@ -1042,7 +1042,7 @@ Edit the active channel of the workspace
 
 ### Get Associated Users
 
-Return the information about all the users that are in the same workspaces as the current user
+Return the profiles of all the users that are in the same workspaces as the current user
 
 * Require Authentication: true
 * Request
@@ -1079,4 +1079,132 @@ Return the information about all the users that are in the same workspaces as th
     }
     ```
 
+### Get User Detail
 
+Returns the information about a specific user
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: `/api/users/:user_id`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 1,
+        "email": "john.smith@gmail.com",
+        "activeWorkspaceId": 1
+    }
+    ```
+
+* Error Response: User Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not found"
+        ]
+    }
+    ```
+
+### Edit User Active Workspace
+
+Edit the active workspace of a specific user and return user's information
+
+* Require Authentication: true
+* Require Proper Authorization: User must be the in the workspace
+* Request
+  * Method: PUT
+  * URL: `/api/users/:user_id/active_workspace`
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+
+    ```json
+    {
+      "active_workspace_id": 2,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "user": {
+            "id": 1,
+            "email": "john.smith@gmail.com",
+            "activeWorkspaceId": 1
+        },
+        "prevActiveChannel": {
+            "id": 2,
+            "name": "general",
+            "description": "This is the channel for product team",
+            "creatorId": 1,
+            "creatorEmail": "john.smith@gmail.com", 
+            "workspaceId": 2,
+            "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 07:00:34 GMT",
+            "messageNum": 1,
+            "users": [
+                1
+            ]
+        }
+    }
+    ```
+
+* Error Response: User Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Edit Active Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is only authorized to update their own active workspaces"
+        ]
+    }
+    ```
+
+* Error Response: User Not in Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must join the workspace before setting it as active workspace"
+        ]
+    }
+    ```
