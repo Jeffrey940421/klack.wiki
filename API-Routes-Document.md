@@ -72,7 +72,7 @@ information.
     ```json
     {
         "activeWorkspaceId": 7,
-        "email": "kathleen.shaw@klack.com",
+        "email": "john.smith@gmail.com",
         "id": 1
     }
     ```
@@ -114,7 +114,7 @@ information.
     ```json
     {
         "activeWorkspaceId": 7,
-        "email": "kathleen.shaw@klack.com",
+        "email": "john.smith@gmail.com",
         "id": 1
     }
     ```
@@ -178,7 +178,7 @@ user's information.
     ```json
     {
         "activeWorkspaceId": 7,
-        "email": "kathleen.shaw@klack.com",
+        "email": "john.smith@gmail.com",
         "id": 1
     }
     ```
@@ -229,7 +229,7 @@ Returns the information about a specific workspace
         "name": "Sample Workspace",
         "ownerId": 1
         "activeChannelId": 1,
-        "iconUrl": "/images/workspace_icons/workspace_icon_1.webp",
+        "iconUrl": "https://klack.com/icon.jpg",
         "createdAt": "Mon, 18 Dec 2023 02:00:34 GMT",
         "joinedAt": "Mon, 18 Dec 2023 02:00:34 GMT",
     }
@@ -273,7 +273,7 @@ Return the information about all the workspaces that the current user has joined
                 "name": "Sample Workspace 1",
                 "ownerId": 1,
                 "activeChannelId": 1,
-                "iconUrl": "/images/workspace_icons/workspace_icon_1.webp",
+                "iconUrl": "https://klack.com/icon.jpg",
                 "createdAt": "Mon, 18 Dec 2023 02:00:34 GMT",
                 "joinedAt": "Mon, 18 Dec 2023 02:00:34 GMT"
             },
@@ -282,10 +282,102 @@ Return the information about all the workspaces that the current user has joined
                 "name": "Sample Workspace 2",
                 "ownerId": 2,
                 "activeChannelId": 2,
-                "iconUrl": "/images/workspace_icons/workspace_icon_2.webp",
+                "iconUrl": "https://klack.com/icon.jpg",
                 "createdAt": "Tue, 19 Dec 2023 02:00:34 GMT",
                 "joinedAt": "Tue, 19 Dec 2023 02:00:34 GMT"
             }
         ]
+    }
+    ```
+
+## Create a New Workspace
+
+Create a new workspace and return workspace's information.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: `/api/workspaces/new`
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "New Workspace",
+      "icon_url": "https://klack.com/icon.jpg",
+      "nickname": "Engineer",
+      "profile_image_url": "https://klack.com/profile.jpg"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "workspace": {
+            "id": 2,
+            "name": "New Workspace",
+            "ownerId": 1,
+            "activeChannelId": 2,
+            "iconUrl": "https://klack.com/icon.jpg",
+            "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 02:00:34 GMT"
+        },
+        "workspaceUser": {
+            "workspaceId": 2,
+            "userId": 1,
+            "nickname": "Engineer",
+            "profileImageUrl": "https://klack.com/profile.jpg",
+            "role": "admin",
+            "activeChannelId": 2
+        },
+        "channel": {
+            "id": 2,
+            "name": "general",
+            "description": "This is the one channel that will always include everyone. It's a great spot for announcements and team-wide conversations.",
+            "creatorId": 1,
+            "creatorEmail": "john.smith@gmail.com", 
+            "workspaceId": 2,
+            "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "messageNum": 1,
+            "users": [
+                1
+            ]
+        },
+        "message": {
+            "id": 2,
+            "senderId": 1,
+            "senderEmail": "john.smith@gmail.com", 
+            "channelId": 2,
+            "workspaceId": 2,
+            "content": "Joined",
+            "systemMessage": true,
+            "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "updatedAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "attachments": []
+            "replies": {}
+        },
+        "prevActiveChannel": {
+            "id": 1,
+            "name": "general",
+            "description": "This is the one channel that will always include everyone. It's a great spot for announcements and team-wide conversations.",
+            "creatorId": 1,
+            "creatorEmail": "john.smith@gmail.com", 
+            "workspaceId": 1,
+            "createdAt": "Tue, 19 Dec 2023 02:00:34 GMT",
+            "joinedAt": "Tue, 19 Dec 2023 02:00:34 GMT",
+            "lastViewedAt": "Tue, 19 Dec 2023 02:00:34 GMT",
+            "messageNum": 1,
+            "users": [
+                1
+            ]
+        }
     }
     ```
