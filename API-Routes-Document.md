@@ -943,7 +943,7 @@ Edit the active channel of the workspace and return workspace's information
 
     ```json
     {
-      "active_channel_id": 1,
+        "active_channel_id": 1,
     }
     ```
 
@@ -1132,7 +1132,7 @@ Edit the active workspace of a specific user and return user's information
 
     ```json
     {
-      "active_workspace_id": 2,
+        "active_workspace_id": 2,
     }
     ```
 
@@ -1218,15 +1218,16 @@ Create a new channel, join the channel, and return channel's information
 * Require Authentication: true
 * Require Proper Authorization: User must be in the workspace and set the workspace as active workspace. Channels in the workspace mustn't have the same names
 * Request
-  * Method: PUT
-  * URL: `/api/users/:user_id/active_workspace`
+  * Method: POST
+  * URL: `/api/workspaces/:workspace_id/channels/new`
   * Headers:
     * Content-Type: application/json
   * Body: 
 
     ```json
     {
-      "active_workspace_id": 2,
+        "name": "Sample Channel",
+        "description": "Here is the sample channel."
     }
     ```
 
@@ -1238,21 +1239,53 @@ Create a new channel, join the channel, and return channel's information
 
     ```json
     {
-        "user": {
+        "workspace": {
             "id": 1,
-            "email": "john.smith@gmail.com",
-            "activeWorkspaceId": 1
+            "name": "Sample Workspace",
+            "ownerId": 1,
+            "activeChannelId": 2,
+            "iconUrl": "https://klack.com/icon.jpg",
+            "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 02:00:34 GMT"
         },
-        "prevActiveChannel": {
+        "channel": {
             "id": 2,
-            "name": "general",
-            "description": "This is the channel for product team",
+            "name": "Sample Channel",
+            "description": "Here is the sample channel.",
             "creatorId": 1,
             "creatorEmail": "john.smith@gmail.com", 
-            "workspaceId": 2,
+            "workspaceId": 1,
             "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
             "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
-            "lastViewedAt": "Wed, 20 Dec 2023 07:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "messageNum": 1,
+            "users": [
+                1
+            ]
+        },
+        "message": {
+            "id": 2,
+            "senderId": 1,
+            "senderEmail": "john.smith@gmail.com", 
+            "channelId": 2,
+            "workspaceId": 1,
+            "content": "Joined",
+            "systemMessage": true,
+            "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "updatedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "attachments": []
+            "replies": {}
+        },
+        "prevActiveChannel": {
+            "id": 1,
+            "name": "general",
+            "description": "This is the one channel that will always include everyone. It's a great spot for announcements and team-wide conversations.",
+            "creatorId": 1,
+            "creatorEmail": "john.smith@gmail.com", 
+            "workspaceId": 1,
+            "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 02:00:34 GMT",
             "messageNum": 1,
             "users": [
                 1
@@ -1261,8 +1294,8 @@ Create a new channel, join the channel, and return channel's information
     }
     ```
 
-* Error Response: User Not Found
-  * Status Code: 404
+* Error Response: Body Validation Error
+  * Status Code: 401
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -1270,7 +1303,51 @@ Create a new channel, join the channel, and return channel's information
     ```json
     {
         "errors": [
-            "User is not found"
+            "name: Field cannot be longer than 80 characters."
         ]
     }
     ```
+
+* Error Response: User Not in Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must join the workspace before creating channel"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the workspace as active workspace before creating channel"
+        ]
+    }
+    ```
+
+* Error Response: Duplicate Channel Name
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Channel with the same name already existed in the workspace"
+        ]
+    }
+    ```
+
+
