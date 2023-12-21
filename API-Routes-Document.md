@@ -712,9 +712,9 @@ Join the workspace and the general channel in the workspace.
             "creatorId": 1,
             "creatorEmail": "daniel.smith@gmail.com", 
             "workspaceId": 2,
-            "createdAt": "Tue, 20 Dec 2023 05:00:34 GMT",
-            "joinedAt": "Tue, 20 Dec 2023 05:00:34 GMT",
-            "lastViewedAt": "Tue, 20 Dec 2023 05:00:34 GMT",
+            "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
             "messageNum": 1,
             "users": [
                 2
@@ -924,6 +924,116 @@ Delete the workspace
     {
         "errors": [
             "User must set the workspace as active workspace before deleting workspace"
+        ]
+    }
+    ```
+
+## Edit Workspace Active Channel
+
+Edit the active channel of the workspace
+
+* Require Authentication: true
+* Require Proper Authorization: User must be the in the workspace and channel, and set the workspace as the active workspace
+* Request
+  * Method: PUT
+  * URL: `/api/workspaces/:workspace_id/active_channel`
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "active_channel_id": 1,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "workspace": {
+            "id": 1,
+            "name": "Sample Workspace",
+            "ownerId": 1,
+            "activeChannelId": 1,
+            "iconUrl": "https://klack.com/icon.jpg",
+            "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 02:00:34 GMT"
+        },
+        "prevActiveChannel": {
+            "id": 2,
+            "name": "product",
+            "description": "This is the channel for product team",
+            "creatorId": 1,
+            "creatorEmail": "john.smith@gmail.com", 
+            "workspaceId": 1,
+            "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "messageNum": 1,
+            "users": [
+                1
+            ]
+        }
+    }
+    ```
+
+* Error Response: Body Validation Error
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "active_channel_id: Channel is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not in Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the workspace"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Users must set the workspace as active workspace before updating active channel"
+        ]
+    }
+    ```
+
+* Error Response: User Not in Channel/Channel Not in Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the channel or channel is not in the workspace"
         ]
     }
     ```
