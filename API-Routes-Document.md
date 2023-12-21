@@ -1037,3 +1037,46 @@ Edit the active channel of the workspace
         ]
     }
     ```
+
+## USER
+
+### Get Associated Users
+
+Return the information about all the users that are in the same workspaces as the current user
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: `/api/users/current`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "users": [
+            {
+                "workspaceId": 1,
+                "userId": 2,
+                "nickname": "Accountant",
+                "email": "daniel.smith@gmail.com",
+                "profileImageUrl": "https://klack.com/profile.jpg",
+                "role": "guest"
+            },
+            {
+                "workspaceId": 1,
+                "userId": 1,
+                "nickname": "Manager",
+                "email": "john.smith@gmail.com",
+                "profileImageUrl": "https://klack.com/profile.jpg",
+                "role": "admin"
+            },
+        ]
+    }
+    ```
+
+
