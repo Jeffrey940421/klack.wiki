@@ -76,7 +76,7 @@ information.
     }
     ```
 
-* Error Response: Invalid credentials
+* Error Response: Invalid Credentials/Body Validation Errors  
   * Status Code: 401
   * Headers:
     * Content-Type: application/json
@@ -85,25 +85,11 @@ information.
     ```json
     {
         "errors": [
+            "email : Invalid email address.",
             "email : Email provided not found.",
-            "password : No such user exists."
+            "password : Field must be between 6 and 16 characters long.",
+            "password : Password was incorrect."
         ]
     }
     ```
 
-* Error response: Body validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "title": "Bad Request",
-      "message": "Bad request",
-      "errors": {
-        "credential": "Please provide a valid email or username",
-        "password": "Please provide a password"
-      }
-    }
-    ```
