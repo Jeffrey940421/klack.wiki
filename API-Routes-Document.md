@@ -1211,6 +1211,151 @@ Edit the active workspace of a specific user and return user's information
 
 ## CHANNEL
 
+### Get Channel Detail
+
+Get the information about a specific channel
+
+* Require Authentication: true
+* Require Proper Authorization: User must be in the channel
+* Request
+  * Method: GET
+  * URL: `/api/channels/:channel_id`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 2,
+        "name": "Sample Channel",
+        "description": "Here is the sample channel.",
+        "creatorId": 1,
+        "creatorEmail": "john.smith@gmail.com", 
+        "workspaceId": 1,
+        "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+        "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+        "lastViewedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+        "messageNum": 1,
+        "users": [
+            1
+        ]
+    }
+    ```
+
+* Error Response: Channel Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Channel is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not in Channel
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the channel"
+        ]
+    }
+    ```
+
+### Get Current User's Channels
+
+Return the information about all the channels that the current user has joined
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: `/api/channels/current`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "channels": [
+            {
+                "id": 1,
+                "name": "general",
+                "description": "This is the one channel that will always include everyone. It's a great spot for announcements and team-wide conversations.",
+                "creatorId": 1,
+                "creatorEmail": "john.smith@gmail.com", 
+                "workspaceId": 1,
+                "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+                "joinedAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+                "lastViewedAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+                "messageNum": 1,
+                "users": [
+                    1
+                ]
+            }
+            {
+                "id": 2,
+                "name": "Sample Channel",
+                "description": "Here is the sample channel.",
+                "creatorId": 1,
+                "creatorEmail": "john.smith@gmail.com", 
+                "workspaceId": 1,
+                "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+                "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+                "lastViewedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+                "messageNum": 1,
+                "users": [
+                    1
+                ]
+            }
+        ]
+    }
+    ```
+
+* Error Response: Channel Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Channel is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not in Channel
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the channel"
+        ]
+    }
+    ```
+
+
 ### Create a New Channel
 
 Create a new channel, join the channel, and return channel's information
