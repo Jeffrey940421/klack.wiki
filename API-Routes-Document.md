@@ -1332,7 +1332,7 @@ Return the information about all the channels that the current user has joined
 Create a new channel, join the channel, and return channel's information
 
 * Require Authentication: true
-* Require Proper Authorization: User must be in the workspace and set the workspace as active workspace. Channels in the workspace mustn't have the same names
+* Require Proper Authorization: User must be in the workspace and set the workspace as active workspace. Channels in the workspace mustn't have duplicate names
 * Request
   * Method: POST
   * URL: `/api/workspaces/:workspace_id/channels/new`
@@ -1466,4 +1466,160 @@ Create a new channel, join the channel, and return channel's information
     }
     ```
 
+### Edit Channel
 
+Edit a channel and return channel's information
+
+* Require Authentication: true
+* Require Proper Authorization: User must be in the channel as the channel creator or workspace admin, and set the channel as active channel and the workspace as active workspace. User mustn't edit the name of general channel. Channels in the workspace mustn't have duplicate names.
+* Request
+  * Method: PUT
+  * URL: `/api/channels/:channel_id`
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+
+    ```json
+    {
+        "name": "Edited Channel",
+        "description": "Here is the edited channel."
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "channel": {
+            "id": 2,
+            "name": "Edited Channel",
+            "description": "Here is the edited channel.",
+            "creatorId": 1,
+            "creatorEmail": "john.smith@gmail.com", 
+            "workspaceId": 1,
+            "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "messageNum": 3,
+            "users": [
+                1
+            ]
+        },
+        "messages": [
+            {
+                "id": 3,
+                "senderId": 1,
+                "senderEmail": "john.smith@gmail.com", 
+                "channelId": 2,
+                "workspaceId": 1,
+                "content": "Changed Channel Name",
+                "systemMessage": true,
+                "createdAt": "Wed, 20 Dec 2023 07:00:34 GMT",
+                "updatedAt": "Wed, 20 Dec 2023 07:00:34 GMT",
+                "attachments": []
+                "replies": {}
+            },
+            {
+                "id": 4,
+                "senderId": 1,
+                "senderEmail": "john.smith@gmail.com", 
+                "channelId": 2,
+                "workspaceId": 1,
+                "content": "Changed Channel Description",
+                "systemMessage": true,
+                "createdAt": "Wed, 20 Dec 2023 07:00:34 GMT",
+                "updatedAt": "Wed, 20 Dec 2023 07:00:34 GMT",
+                "attachments": []
+                "replies": {}
+            }
+        ]
+    }
+    ```
+
+* Error Response: Body Validation Error
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "name: Field cannot be longer than 80 characters."
+        ]
+    }
+    ```
+
+* Error Response: Channel Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Channel is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not in Channel
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the channel"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Channel or Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the channel as active channel and the workspace as active workspace before editing channel"
+        ]
+    }
+    ```
+
+* Error Response: Duplicate Channel Name
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Channel with the same name already existed in the workspace"
+        ]
+    }
+    ```
+
+* Error Response: Unauthorized to Edit General Channel Name
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to edit the general channel"
+        ]
+    }
+    ```
