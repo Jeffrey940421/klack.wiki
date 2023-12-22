@@ -1327,35 +1327,6 @@ Return the information about all the channels that the current user has joined
     }
     ```
 
-* Error Response: Channel Not Found
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-        "errors": [
-            "Channel is not found"
-        ]
-    }
-    ```
-
-* Error Response: User Not in Channel
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-        "errors": [
-            "User is not in the channel"
-        ]
-    }
-    ```
-
-
 ### Create a New Channel
 
 Create a new channel, join the channel, and return channel's information
