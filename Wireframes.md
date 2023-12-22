@@ -1,7 +1,7 @@
-# Login (/login)
+# Login
 ![image](https://github.com/Jeffrey940421/klack/assets/104752925/043cf264-0343-4265-82a5-f292a35f8366)
 
-# Sign Up (/signup)
+# Sign Up
 ![image](https://github.com/Jeffrey940421/klack/assets/104752925/b9efe466-646e-4c43-b7f5-5fe0fffef642)
 
 # Logged In Page with No Workspace Created
