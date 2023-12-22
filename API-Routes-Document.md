@@ -1976,7 +1976,7 @@ Get the information about all the invitations that the current user received
                 "workspaceId": 1,
                 "workspaceName": "Sample Workspace 1",
                 "status": "pending",
-                "createdAt": "Wed, 20 Dec 2023 07:00:34 GMT",
+                "createdAt": "Wed, 20 Dec 2023 07:00:34 GMT"
             },
             {
                 "id": 2,
@@ -1985,9 +1985,89 @@ Get the information about all the invitations that the current user received
                 "workspaceId": 2,
                 "workspaceName": "Sample Workspace 2",
                 "status": "pending",
-                "createdAt": "Wed, 20 Dec 2023 08:00:34 GMT",
+                "createdAt": "Wed, 20 Dec 2023 08:00:34 GMT"
             },
         ]
+    }
+    ```
+
+### Get Current Users' Sent Invitations
+
+Get the information about all the invitations that the current user sent
+
+* Require Authentication: true
+
+* Request
+  * Method: GET
+  * URL: `/api/invitations/sent`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "sentInvitations": [
+            {
+                "id": 1,
+                "senderEmail": "john.smith@gmail.com", 
+                "recipientEmail": "daniel.smith@gmail.com",
+                "workspaceId": 1,
+                "workspaceName": "Sample Workspace 1",
+                "status": "pending",
+                "createdAt": "Wed, 20 Dec 2023 07:00:34 GMT"
+            },
+            {
+                "id": 3,
+                "senderEmail": "john.smith@gmail.com", 
+                "recipientEmail": "bruce.smith@gmail.com",
+                "workspaceId": 1,
+                "workspaceName": "Sample Workspace 1",
+                "status": "pending",
+                "createdAt": "Wed, 20 Dec 2023 08:00:34 GMT"
+            },
+        ]
+    }
+    ```
+
+### Send Invitation
+
+Invite a user to join the workspace and return invitation's information
+
+* Require Authentication: true
+* Require Proper Authorization: User must be in the workspace as the workspace admin and set the workspace as active workspace. Target user mustn't be in the workspace and have pending invitations associated with the workspace
+
+* Request
+  * Method: POST
+  * URL: `/api/workspaces/:workspace_id/invitations/new`
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+
+    ```json
+    {
+        "recipient_email": "daniel.smith@gmail.com"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 1,
+        "senderEmail": "john.smith@gmail.com", 
+        "recipientEmail": "daniel.smith@gmail.com",
+        "workspaceId": 1,
+        "workspaceName": "Sample Workspace 1",
+        "status": "pending",
+        "createdAt": "Wed, 20 Dec 2023 07:00:34 GMT"
     }
     ```
 
@@ -2000,7 +2080,91 @@ Get the information about all the invitations that the current user received
     ```json
     {
         "errors": [
-            "name: Field cannot be longer than 80 characters."
+            "recipient_email: user <email> is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not in Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the workspace"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Send Invitation
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to send invitations"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the workspace as active workspace before sending invitations"
+        ]
+    }
+    ```
+
+* Error Response: Unauthorized to Invite Themselves
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to send invitations to themselves"
+        ]
+    }
+    ```
+
+* Error Response: Target User in Workspace
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User <email> is already in the workspace"
+        ]
+    }
+    ```
+
+* Error Response: Target User Has Pending Invitation
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User <email> has already received a invitation"
         ]
     }
     ```
