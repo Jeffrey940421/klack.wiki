@@ -43,7 +43,7 @@ Returns the information about the current user that is logged in.
     }
     ```
 
-### Log In a User
+### Log in a User
 
 Logs in a user with valid credentials and returns the current user's
 information.
@@ -94,7 +94,7 @@ information.
     }
     ```
 
-### Log In as Demo User
+### Log in as Demo User
 
 Logs in as demo user without providing credentials and returns the demo user's
 information.
@@ -133,7 +133,7 @@ information.
     }
     ```
 
-### Sign Up a User
+### Sign up a User
 
 Creates a new user, logs them in as the current user, and returns the current
 user's information.
@@ -183,7 +183,7 @@ user's information.
     }
     ```
 
-### Log Out a User
+### Log out a User
 
 Logs out the current user
 
@@ -207,7 +207,7 @@ Logs out the current user
 
 ## WORKSPACE
 
-### Get workspace Detail
+### Get Workspace Detail
 
 Returns the information about a specific workspace 
 
@@ -1623,3 +1623,138 @@ Edit a channel and return channel's information
         ]
     }
     ```
+
+### Add a Person to Channel
+
+Add a person to the channel and return channel's information
+
+* Require Authentication: true
+* Require Proper Authorization: User must be in the channel and set the channel as active channel and the workspace as active workspace. Target user must in the workspace and not in the channel
+* Request
+  * Method: PUT
+  * URL: `/api/channels/:channel_id/users/:user_id`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "channel": {
+            "id": 2,
+            "name": "Edited Channel",
+            "description": "Here is the edited channel.",
+            "creatorId": 1,
+            "creatorEmail": "john.smith@gmail.com", 
+            "workspaceId": 1,
+            "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "messageNum": 2,
+            "users": [
+                1,
+                2
+            ]
+        },
+        "message": {
+            "id": 3,
+            "senderId": 2,
+            "senderEmail": "daniel.smith@gmail.com", 
+            "channelId": 2,
+            "workspaceId": 1,
+            "content": "Joined",
+            "systemMessage": true,
+            "createdAt": "Wed, 20 Dec 2023 07:00:34 GMT",
+            "updatedAt": "Wed, 20 Dec 2023 07:00:34 GMT",
+            "attachments": []
+            "replies": {}
+        }
+    }
+    ```
+
+* Error Response: Channel Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Channel is not found"
+        ]
+    }
+    ```
+
+* Error Response: Target User Not in Workspace
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Target user is not in the workspace"
+        ]
+    }
+    ```
+
+* Error Response: Unauthorized to Add User Themselves
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to add themselves to the channel"
+        ]
+    }
+    ```
+
+* Error Response: User Not in Channel
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the channel"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Channel or Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the channel as active channel and the workspace as active workspace before editing channel"
+        ]
+    }
+    ```
+
+* Error Response: Target User in Channel
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Target user is already in the channel"
+        ]
+    }
+
