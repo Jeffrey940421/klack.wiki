@@ -2313,4 +2313,124 @@ Accept a invitation and return invitation's information
     }
     ```
 
+## MESSAGE
+
+### Get Latest Messages
+
+Get the latest or all unread messages in the channels that the current user has joined and return messages' information
+
+* Require Authentication: true
+
+* Request
+  * Method: GET
+  * URL: `/api/messages/current?size=`
+  * Query Parameters:
+    * size: integer, minimum: 1, default: 50
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "messages": [
+            {
+                "id": 2,
+                "senderId": 2,
+                "senderEmail": "daniel.smith@gmail.com", 
+                "channelId": 1,
+                "workspaceId": 1,
+                "content": "Joined",
+                "systemMessage": true,
+                "createdAt": "Wed, 21 Dec 2023 02:00:34 GMT",
+                "updatedAt": "Wed, 21 Dec 2023 02:00:34 GMT",
+                "attachments": [],
+                "replies": {}
+            },
+            {
+                "id": 1,
+                "senderId": 1,
+                "senderEmail": "john.smith@gmail.com", 
+                "channelId": 2,
+                "workspaceId": 1,
+                "content": "Joined",
+                "systemMessage": true,
+                "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+                "updatedAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+                "attachments": [],
+                "replies": {}
+            }
+        ]
+    }
+    ```
+
+### Get Channel Messages
+
+Get the latest messages in channel and return messages' information
+
+* Require Authentication: true
+
+* Request
+  * Method: GET
+  * URL: `/api/channels/:channel_id/messages?size=&page=`
+  * Query Parameters:
+    * size: integer, minimum: 1, default: 50
+    * page: integer, minimum: 1, default: 1
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "messages": [
+            {
+                "id": 2,
+                "senderId": 2,
+                "senderEmail": "daniel.smith@gmail.com", 
+                "channelId": 1,
+                "workspaceId": 1,
+                "content": "Joined",
+                "systemMessage": true,
+                "createdAt": "Wed, 21 Dec 2023 02:00:34 GMT",
+                "updatedAt": "Wed, 21 Dec 2023 02:00:34 GMT",
+                "attachments": [],
+                "replies": {}
+            },
+            {
+                "id": 1,
+                "senderId": 1,
+                "senderEmail": "john.smith@gmail.com", 
+                "channelId": 1,
+                "workspaceId": 1,
+                "content": "Joined",
+                "systemMessage": true,
+                "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+                "updatedAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+                "attachments": [],
+                "replies": {}
+            }
+        ]
+    }
+    ```
+
+* Error Response: Channel Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Channel is not found"
+        ]
+    }
+    ```
 
