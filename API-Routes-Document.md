@@ -2169,5 +2169,148 @@ Invite a user to join the workspace and return invitation's information
     }
     ```
 
+### Ignore Invitation
+
+Ignore a invitation and return invitation's information
+
+* Require Authentication: true
+* Require Proper Authorization: User must be the recipient and invitation must be pending
+
+* Request
+  * Method: PUT
+  * URL: `/api/invitations/:invitation_id/ignore`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 1,
+        "senderEmail": "john.smith@gmail.com", 
+        "recipientEmail": "daniel.smith@gmail.com",
+        "workspaceId": 1,
+        "workspaceName": "Sample Workspace 1",
+        "status": "ignored",
+        "createdAt": "Wed, 20 Dec 2023 07:00:34 GMT"
+    }
+    ```
+
+* Error Response: Invitation Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Invitation is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not Recipient
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to ignore the invitation"
+        ]
+    }
+    ```
+
+* Error Response: Invitation Not Pending
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Invitation is not pending"
+        ]
+    }
+    ```
+
+### Accept Invitation
+
+Accept a invitation and return invitation's information
+
+* Require Authentication: true
+* Require Proper Authorization: User must be the recipient and invitation must be pending
+
+* Request
+  * Method: PUT
+  * URL: `/api/invitations/:invitation_id/accept`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "id": 1,
+        "senderEmail": "mark.smith@gmail.com", 
+        "recipientEmail": "daniel.smith@gmail.com",
+        "workspaceId": 2,
+        "workspaceName": "Sample Workspace 2",
+        "status": "accepted",
+        "createdAt": "Wed, 20 Dec 2023 08:00:34 GMT"
+    }
+    ```
+
+* Error Response: Invitation Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Invitation is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not Recipient
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to ignore the invitation"
+        ]
+    }
+    ```
+
+* Error Response: Invitation Not Pending
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Invitation is not pending"
+        ]
+    }
+    ```
 
 
