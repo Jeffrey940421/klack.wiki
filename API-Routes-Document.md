@@ -2434,3 +2434,19 @@ Get the latest messages in channel and return messages' information
     }
     ```
 
+### Send Message
+
+Send a message in the channel and return message's information
+
+* Require Authentication: true
+* Require Proper Authorization: User must be in the channel, and set the channel as active channel and the workspace as active workspace
+
+* Request
+  * Method: POST
+  * URL: `/api/channels/:channel_id/messages/new`
+  * Headers:
+    * Content-Type: multipart/form-data
+  * Body: 
+    * content: "Sample Message"
+    * attachments: image.jpg, text.doc
+
