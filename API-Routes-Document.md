@@ -1740,7 +1740,7 @@ Add a person to the channel and return channel's information
     ```json
     {
         "errors": [
-            "User must set the channel as active channel and the workspace as active workspace before editing channel"
+            "User must set the channel as active channel and the workspace as active workspace before adding other users to the channel"
         ]
     }
     ```
@@ -1757,4 +1757,195 @@ Add a person to the channel and return channel's information
             "Target user is already in the channel"
         ]
     }
+
+### Leave Channel
+
+Leave a channel and return workspace's information
+
+* Require Authentication: true
+* Require Proper Authorization: User must be in the channel, not the channel creator, and set the channel as active channel and the workspace as active workspace. All users are not authorized to leave the general channel
+* Request
+  * Method: PUT
+  * URL: `/api/channels/:channel_id/leave`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "workspace": {
+            "id": 1,
+            "name": "Sample Workspace",
+            "ownerId": 1,
+            "activeChannelId": 1,
+            "iconUrl": "https://klack.com/icon.jpg",
+            "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "joinedAt": "Wed, 21 Dec 2023 02:00:34 GMT"
+        }
+    }
+    ```
+
+* Error Response: Channel Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Channel is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not in Channel
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not in the channel"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Leave as Creator
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to leave the channel as the channel creator"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Leave General Channel
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to leave the general channel"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Channel or Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the channel as active channel and the workspace as active workspace before leaving the channel"
+        ]
+    }
+    ```
+
+### Delete Channel
+
+Delete a channel and return workspace's information
+
+* Require Authentication: true
+* Require Proper Authorization: User must be in the channel as the channel creator or workspace admin, and set the channel as active channel and the workspace as active workspace. All users are not authorized to delete the general channel
+* Request
+  * Method: DELETE
+  * URL: `/api/channels/:channel_id`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "workspace": {
+            "id": 1,
+            "name": "Sample Workspace",
+            "ownerId": 1,
+            "activeChannelId": 1,
+            "iconUrl": "https://klack.com/icon.jpg",
+            "createdAt": "Wed, 20 Dec 2023 02:00:34 GMT",
+            "joinedAt": "Wed, 21 Dec 2023 02:00:34 GMT"
+        }
+    }
+    ```
+
+* Error Response: Channel Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Channel is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Delete
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to delete the channel"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Delete General Channel
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is not authorized to delete the general channel"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Channel or Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the channel as active channel and the workspace as active workspace before deleting the channel"
+        ]
+    }
+    ```
+
+
+
 
