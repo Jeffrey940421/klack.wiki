@@ -1472,6 +1472,7 @@ Edit a channel and return channel's information
 
 * Require Authentication: true
 * Require Proper Authorization: User must be in the channel as the channel creator or workspace admin, and set the channel as active channel and the workspace as active workspace. User mustn't edit the name of general channel. Channels in the workspace mustn't have duplicate names.
+
 * Request
   * Method: PUT
   * URL: `/api/channels/:channel_id`
@@ -1946,6 +1947,63 @@ Delete a channel and return workspace's information
     }
     ```
 
+## INVITATION
+
+### Get Current Users' Received Invitations
+
+Get the information about all the invitations that the current user received
+
+* Require Authentication: true
+
+* Request
+  * Method: GET
+  * URL: `/api/invitations/received`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "receivedInvitations": [
+            {
+                "id": 1,
+                "senderEmail": "john.smith@gmail.com", 
+                "recipientEmail": "daniel.smith@gmail.com",
+                "workspaceId": 1,
+                "workspaceName": "Sample Workspace 1",
+                "status": "pending",
+                "createdAt": "Wed, 20 Dec 2023 07:00:34 GMT",
+            },
+            {
+                "id": 2,
+                "senderEmail": "mark.smith@gmail.com", 
+                "recipientEmail": "daniel.smith@gmail.com",
+                "workspaceId": 2,
+                "workspaceName": "Sample Workspace 2",
+                "status": "pending",
+                "createdAt": "Wed, 20 Dec 2023 08:00:34 GMT",
+            },
+        ]
+    }
+    ```
+
+* Error Response: Body Validation Error
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "name: Field cannot be longer than 80 characters."
+        ]
+    }
+    ```
 
 
 
