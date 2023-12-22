@@ -2450,3 +2450,101 @@ Send a message in the channel and return message's information
     * content: "Sample Message"
     * attachments: image.jpg, text.doc
 
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "message": {
+            "id": 2,
+            "senderId": 1,
+            "senderEmail": "john.smith@gmail.com", 
+            "channelId": 1,
+            "workspaceId": 1,
+            "content": "Sample Message",
+            "systemMessage": false,
+            "createdAt": "Wed, 20 Dec 2023 09:00:34 GMT",
+            "updatedAt": "Wed, 20 Dec 2023 09:00:34 GMT",
+            "attachments": [
+                "https://klack.com/image.jpg",
+                "https://klack.com/text.doc"
+            ]
+            "replies": {}
+        }
+        "channel": {
+            "id": 1,
+            "name": "general",
+            "description": "This is the one channel that will always include everyone. It's a great spot for announcements and team-wide conversations.",
+            "creatorId": 1,
+            "creatorEmail": "john.smith@gmail.com", 
+            "workspaceId": 1,
+            "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "messageNum": 2,
+            "users": [
+                1
+            ]
+        },
+    }
+    ```
+
+* Error Response: Body Validation Error
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "content: This field is required"
+        ]
+    }
+    ```
+
+
+* Error Response: Channel Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Channel is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not in Channel
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must join the channel before sending messages"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Channel or Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the channel as active channel and the workspace as active workspace before sending messages"
+        ]
+    }
+    ```
