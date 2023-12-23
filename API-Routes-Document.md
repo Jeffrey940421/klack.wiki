@@ -2816,3 +2816,97 @@ Reply to a message and return reply's information
     }
     ```
 
+
+### Edit Reply
+
+Edit a reply and return reply's information
+
+* Require Authentication: true
+* Require Proper Authorization: User is only authorized to edit the reply sent by themselves and must set the channel as active channel and the workspace as active workspace
+
+* Request
+  * Method: PUT
+  * URL: `/api/replies/:reply_id`
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+    ```json
+    {
+        "content": "Edited Reply"
+    }
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "reply": {
+            "id": 2,
+            "messageId": 2
+            "senderId": 1,
+            "senderEmail": "john.smith@gmail.com", 
+            "content": "Edited Reply",
+            "createdAt": "Wed, 20 Dec 2023 11:00:34 GMT",
+            "updatedAt": "Wed, 20 Dec 2023 11:00:34 GMT"
+        }
+    }
+    ```
+
+* Error Response: Body Validation Error
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "content: This field is required"
+        ]
+    }
+    ```
+
+* Error Response: Reply Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Reply is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Edit
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is only authorized to edit the reply sent by themselves"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Channel or Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the channel as active channel and the workspace as active workspace before editing reply"
+        ]
+    }
+    ```
