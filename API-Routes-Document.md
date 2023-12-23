@@ -2753,6 +2753,7 @@ Reply to a message and return reply's information
     {
         "content": "Sample Reply"
     }
+    ```
 
 * Successful Response
   * Status Code: 200
@@ -2834,6 +2835,7 @@ Edit a reply and return reply's information
     {
         "content": "Edited Reply"
     }
+    ```
 
 * Successful Response
   * Status Code: 200
@@ -2907,6 +2909,73 @@ Edit a reply and return reply's information
     {
         "errors": [
             "User must set the channel as active channel and the workspace as active workspace before editing reply"
+        ]
+    }
+    ```
+
+### Delete Reply
+
+Delete a reply and return message's ID
+
+* Require Authentication: true
+* Require Proper Authorization: User is only authorized to delete the reply sent by themselves and must set the channel as active channel and the workspace as active workspace
+
+* Request
+  * Method: DELETE
+  * URL: `/api/replies/:reply_id`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "replyId": 1,
+        "messageId": 2
+    }
+    ```
+
+* Error Response: Reply Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Reply is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Edit
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is only authorized to delete the reply sent by themselves"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Channel or Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the channel as active channel and the workspace as active workspace before deleting reply"
         ]
     }
     ```
