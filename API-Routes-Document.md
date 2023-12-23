@@ -2473,7 +2473,7 @@ Send a message in the channel and return message's information
                 "https://klack.com/text.doc"
             ]
             "replies": {}
-        }
+        },
         "channel": {
             "id": 1,
             "name": "general",
@@ -2554,7 +2554,7 @@ Send a message in the channel and return message's information
 Edit a message and return message's information
 
 * Require Authentication: true
-* Require Proper Authorization: User must set the channel as active channel and the workspace as active workspace
+* Require Proper Authorization: User is only authorized to edit the message sent by themselves and must set the channel as active channel and the workspace as active workspace
 
 * Request
   * Method: PUT
@@ -2654,3 +2654,89 @@ Edit a message and return message's information
     ```
 
 ### Delete Message
+
+Delete a message and return channel's information
+
+* Require Authentication: true
+* Require Proper Authorization: User is only authorized to delete the message sent by themselves and must set the channel as active channel and the workspace as active workspace
+
+* Request
+  * Method: DELETE
+  * URL: `/api/messages/:message_id`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "messageId": 2 
+        "channel": {
+            "id": 1,
+            "name": "general",
+            "description": "This is the one channel that will always include everyone. It's a great spot for announcements and team-wide conversations.",
+            "creatorId": 1,
+            "creatorEmail": "john.smith@gmail.com", 
+            "workspaceId": 1,
+            "createdAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "joinedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "lastViewedAt": "Wed, 20 Dec 2023 05:00:34 GMT",
+            "messageNum": 1,
+            "users": [
+                1
+            ]
+        },
+    }
+    ```
+
+* Error Response: Message Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Message not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not Authorized to Delete
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User is only authorized to delete the messages sent by themselves"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Channel or Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the channel as active channel and the workspace as active workspace before deleting message"
+        ]
+    }
+    ```
+
+## Reply
+
+### Create Reply
+
+
+
