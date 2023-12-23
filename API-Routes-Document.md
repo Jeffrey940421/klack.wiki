@@ -2488,7 +2488,7 @@ Send a message in the channel and return message's information
             "users": [
                 1
             ]
-        },
+        }
     }
     ```
 
@@ -2688,7 +2688,7 @@ Delete a message and return channel's information
             "users": [
                 1
             ]
-        },
+        }
     }
     ```
 
@@ -2734,9 +2734,85 @@ Delete a message and return channel's information
     }
     ```
 
-## Reply
+## REPLY
 
-### Create Reply
+### Send Reply
 
+Reply to a message and return reply's information
 
+* Require Authentication: true
+* Require Proper Authorization: User must set the channel as active channel and the workspace as active workspace
+
+* Request
+  * Method: POST
+  * URL: `/api/messages/:message_id/replies/new`
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+    ```json
+    {
+        "content": "Sample Reply"
+    }
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "reply": {
+            "id": 2,
+            "messageId": 2
+            "senderId": 1,
+            "senderEmail": "john.smith@gmail.com", 
+            "content": "Sample Reply",
+            "createdAt": "Wed, 20 Dec 2023 11:00:34 GMT",
+            "updatedAt": "Wed, 20 Dec 2023 11:00:34 GMT"
+        }
+    }
+    ```
+
+* Error Response: Body Validation Error
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "content: This field is required"
+        ]
+    }
+    ```
+
+* Error Response: Message Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "Message is not found"
+        ]
+    }
+    ```
+
+* Error Response: User Not Set Active Channel or Active Workspace Correctly
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "errors": [
+            "User must set the channel as active channel and the workspace as active workspace before replying to message"
+        ]
+    }
+    ```
 
