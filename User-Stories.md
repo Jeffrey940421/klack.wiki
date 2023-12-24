@@ -65,11 +65,18 @@
         * I would like to see the error message under the corresponding field and reproduce the form with valid entries
 
 ### Join Workspace
-* As a logged-in user, I would like to be able to receive invitation from workspace admin to join a workspace
-    * When I accept the invitation
-        * I would like to be prompted to enter my nickname in the new workspace and upload my profile image in the new workspace
-    * After I join the workspace:
-        * I would like to be joined into the general channel that is created automatically with the workspace creation
+* As a logged-in user, I want to join workspaces by accepting invitations sent from workspace admins
+    * When I click the notification button:
+        * I would like to see a list of pending invitations
+    * When I accept an invitation:
+        * I would like to see a profile creation modal, where I can enter my nickname in the new workspace and upload my profile image in the new workspace
+    * After the workspace creation:
+        * I would like to see the new workspace on the workspace sidebar
+        * I would like to be joined into the new workspace as a guest and switch to the new workspace
+        * I would like to see a general channel, which is created automatically within the workspace, on the channel sidebar 
+        * I would like to be joined into the general channel as a member and switch to the general channel
+    * When I enter invalid data on the profile creation modal:
+        * I would like to see the error message under the corresponding field and reproduce the form with valid entries
 
 ### Update Workspace
 * As the admin of workspace, I want to update the workspace name and icon
@@ -88,7 +95,7 @@
     * When I click the leave workspace button on the workspace dropdown menu:
         * I would like to leave the workspace, and switch to the first workspace on the workspace sidebar or be redirected to the landing page if this is the only workspace that I have joined
 
-# Channel
+## Channel
 ### View Channel
 * As a logged in user, I would like to see all the channels that I have joined in the current workspace on channel sidebar
     * When I click the channel details button on the channel dropdown menu:
@@ -133,7 +140,9 @@
     * When I click the leave channel button on the channel dropdown menu:
         * I would like to leave the channel, and switch to the general channel of the workspace
 
-# Message
+## Message
+### View Message
+* As a logged in 
 ### Create Message
 * As a member of the channel, I would like to send message in the channel
     * When I enter text in the text area of channel and click submit button:
