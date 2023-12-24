@@ -1,3 +1,4 @@
+```json
 store = {
   session: {
     user: {
@@ -105,3 +106,4 @@ store = {
     }
   }
 }
+```
