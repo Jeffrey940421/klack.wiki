@@ -1,4 +1,4 @@
-```json
+```JavaScript
 store = {
   session: {
     user: {
