@@ -142,12 +142,39 @@
 
 ## Message
 ### View Message
-* As a logged in 
-### Create Message
-* As a member of the channel, I would like to send message in the channel
-    * When I enter text in the text area of channel and click submit button:
-        * I would like the text to be sent to the channel and all the members in the channel are able to see it
+* As a member of channel, I would like to see all the messages in the channel in chat box
+
+### Send Message
+* As a member of channel, I want to send message in the channel
+    * When I enter text in the editor of channel and click submit button:
+        * I would like the message to be sent to the channel and all the members in the channel are able to see it
         * I would like to see the message comes with my nickname, profile image, and the datetime it was sent
+
+### Update Message
+* As a member of channel, I want to edit the messages I sent in the channel
+    * When I click the edit message button on the message dropdown menu:
+        * I would like to see an editor replacing the message content, where I can edit the message content
+    * When I click the save button below the editor:
+        * I would like to see the edited message content replacing the editor
+
+### Delete Message
+* As a member of channel, I want to delete the messages I sent in the channel
+    * When I click the delete message button on the message dropdown menu:
+        * I would like to see the message disappearing from the chat box
+
+## Reply
+### View Reply
+* As a member of channel, I want to see all the replies for each message in the channel
+    * I would like to see the number of replies below the message content
+    * When I click the reply number below the message content or the reply button on the message dropdown menu:
+        * I would like to see a thread drawer, where I can see the selected message, all the replies of the message, and an editor
+
+### Send Reply
+* As a member of channel, I want to send reply to the message in the channel
+    * When I enter text in the editor of thread drawer and click submit button:
+        * I would like the reply to be sent to the thread and all the members in the channel are able to see it
+        * I would like to see the reply comes with my nickname, profile image, and the datetime it was sent
+
 
 
 # Bonus Features
