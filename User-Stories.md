@@ -172,15 +172,23 @@
 ### Send Reply
 * As a member of channel, I want to send reply to the message in the channel
     * When I enter text in the editor of thread drawer and click submit button:
-        * I would like the reply to be sent to the thread and all the members in the channel are able to see it
+        * I would like the reply to be sent to the message thread and all the members in the channel are able to see it
         * I would like to see the reply comes with my nickname, profile image, and the datetime it was sent
 
+### Update Reply
+* As a member of channel, I want to edit the replies I sent in the message thread
+    * When I click the edit reply button on the reply dropdown menu:
+        * I would like to see an editor replacing the reply content, where I can edit the reply content
+    * When I click the save button below the editor:
+        * I would like to see the edited reply content replacing the editor
 
+### Delete Reply
+* As a member of channel, I want to delete the replies I sent in the message thread
+    * When I click the delete reply button on the reply dropdown menu:
+        * I would like to see the reply disappearing from the thread drawer
 
-# Bonus Features
-* Edit Message
-* Delete Message
-* Send reply to a message
+## Future Features
 * Add reaction to a message
-* Upload image/video/other files with message
-* mention a channel member in the message
+* Delete reaction to a message
+* Upload attachments with message
+* Search message with keywords and locate the message in chat box
