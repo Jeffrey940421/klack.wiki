@@ -93,30 +93,45 @@
 * As a logged in user, I would like to see all the channels that I have joined in the current workspace on channel sidebar
     * When I click the channel details button on the channel dropdown menu:
         * I would like to view the channel name and description in the about tab
-        * I would like to view and search the current users in the channel in the members tab
+        * I would like to view and search for the current users in the channel in the members tab
 
 ### Create Channel
-* As the admin of workspace, I would like to be able to create channel
-    * When I click the add channels button on the channel sidebar:
+* As the admin of workspace, I want to create a channel on the channel creation modal
+    * When I click the create channel button:
+        * I would like to see the channel creation modal
+    * When I am on the channel creation modal:
         * I would like to see a channel creation form, where I can enter the channel name and description
-        * I would like to be joined into the new channel after the successful channel creation
-    * When I enter invalid data on the channel creation form (e.g. duplicate channel name):
-        * I would like to see the validation error message under the corresponding field and reproduce the form with valid entries
+    * After the channel creation:
+        * I would like to see the new channel on the channel sidebar
+        * I would like to be joined into the new channel as the creator and switch to the new channel
+    * When I enter invalid data on the channel creation modal:
+        * I would like to see the error message under the corresponding field and reproduce the form with valid entries
 
-### Invite User
-* As the admin of workspace, I would like to be able to invite users that are in the current workspace into a channel
-    * When I enter the nickname in the members tab of the channel detail modal:
-        * I would like to see all the matching users that are not in the channel and add them to the channel
+### Add User to Channel
+* As the member of channel, I want to add other users in the workspace into the channel
+    * When I click the add user button on the channel dropdown menu:
+        * I would like to see the add user modal
+    * When I am on the add user modal:
+        * I would like to search for the users in workspace by name or email and add them to the channel
 
 ### Update Channel
-* As the admin of workspace, I would like to update the channel name and description
-    * When I open the channel detail modal:
-        * I would like to see the options to edit the channel name and description
+* As the admin of workspace or the creator of channel, I want to update the channel name and description
+    * When I click the edit channel button on the channel dropdown menu:
+        * I would like to see the channel update modal
+    * When I am on the channel update modal:
+        * I would like to edit the channel name and description
+    * When I enter invalid data on the channel update modal:
+        * I would like to see the error message under the corresponding field and reproduce the form with valid entries
 
 ### Delete Channel
-* As the admin of workspace, I would like to delete the channel
-    * When I open the channel detail modal:
-        * I would like to see the options to delete the channel
+* As the admin of workspace or the creator of channel, I want to delete the channel
+    * When I click the delete channel button on the channel dropdown menu:
+        * I would like to delete the channel, and switch to the general channel of the workspace
+
+### Leave Channel
+* As the non-creator member of channel, I want to leave the channel
+    * When I click the leave channel button on the channel dropdown menu:
+        * I would like to leave the channel, and switch to the general channel of the workspace
 
 # Message
 ### Create Message
